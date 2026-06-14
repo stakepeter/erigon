@@ -458,6 +458,8 @@ func interpMid(key, klo, khi []byte, l, r uint64) uint64 {
 		return (l + r) >> 1
 	}
 	f := float64(x-a) / float64(hi-a)
+	// f is in [0,1] only for fixed-length keys; for variable-length keys u64At is not
+	// order-preserving, so the clamp below is the real bound on m.
 	m := l + uint64(f*float64(r-1-l)+0.5)
 	if m < l {
 		m = l
